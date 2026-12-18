@@ -1749,7 +1749,9 @@ trait HasAttributes
      */
     protected function mergeDefaultAttributes()
     {
-        if (! in_array(HasDefaultAttributes::class, class_uses_recursive(static::class), true)) {
+        static $usesDefaults = [];
+
+        if (! ($usesDefaults[static::class] ??= in_array(HasDefaultAttributes::class, class_uses_recursive(static::class), true))) {
             return;
         }
 
